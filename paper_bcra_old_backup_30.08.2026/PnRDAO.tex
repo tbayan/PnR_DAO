@@ -1,0 +1,787 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[3p,times]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{algorithm}
+%% \usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{algpseudocode}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{seqsplit}
+% breakable monospace address: wraps a long hex string at any character
+\newcommand{\addr}[1]{\texttt{\seqsplit{#1}}}
+
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Blockchain: Research and Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{A Privacy-Preserving DAO Model Using NFT Authentication for the Punishment not Reward Blockchain Architecture}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+
+\author[label1]{Talgar Bayan\corref{cor1}}
+\ead{talgar.bayan@nu.edu.kz}
+
+\author[label2]{Richard Banach}
+\cortext[cor1]{Corresponding author}
+
+\affiliation[label1]{
+    organization={Nazarbayev University, Department of Computer Science},
+    addressline={53 Qabanbay Batyr Ave},
+    city={Astana},
+    postcode={010000},
+    country={Kazakhstan}
+}
+
+\affiliation[label2]{
+    organization={The University of Manchester, Department of Computer Science},
+    addressline={Oxford Road},
+    city={Manchester},
+    postcode={M13 9PL},
+    country={United Kingdom}
+}
+
+
+%% Abstract
+\begin{abstract}
+Decentralised autonomous organisations (DAOs) promise open, hierarchy-free governance yet suffer from Sybil attacks, privacy leakage through fully transparent ledgers, and the plutocracy of token-weighted voting; most proposed remedies address these problems separately and without validation on a live network. This paper presents the design and working implementation of a Punishment not Reward (PnR) DAO whose dual non-fungible token architecture addresses all three problems in one system. A soulbound membership token ($NFT_{auth}$, ERC-721), minted only after decentralised know-your-customer (DKYC) verification, gives each member exactly one vote and a persistent identity that graduated punishment can act on; an interaction token ($NFT_{priv}$, ERC-1155) carries private service deals across five categories; and each member's real identity is stored only as a cryptographic commitment that governance can open by vote, keeping members pseudonymous until misconduct forces disclosure. We deployed the source-verified contracts on Base mainnet, an Ethereum rollup, executed the full governance lifecycle as twenty-two real transactions, and benchmarked the receipts against 150 governance transactions collected from MakerDAO, Compound, Uniswap, Arbitrum, and Polygon. Measured on the live network, a vote costs \$0.0034 and onboarding \$0.0088, every operation stays under a cent, against a \$0.46 average vote on the Ethereum mainnet for DAOs offering none of these protections. Reputation-based governance with conditional identity disclosure is thus affordable on Layer 2 while inheriting Ethereum's security, giving DAOs accountability without giving up confidentiality. The contracts, transaction data, and analysis scripts are openly available at \url{https://github.com/tbayan/PnR_DAO}.
+\end{abstract}
+
+%%Graphical abstract
+%%\begin{graphicalabstract}
+%\includegraphics{grabs}
+%%\end{graphicalabstract}
+
+%%Research highlights
+%%\begin{highlights}
+%%\item Research highlight 1
+%%\item Research highlight 2
+%%\end{highlights}
+
+%% Keywords
+\begin{keyword}
+Decentralised Autonomous Organisations \sep Non-fungible Tokens \sep Privacy-preserving blockchain \sep Zero-knowledge proofs \sep Punishment not Reward \sep Layer 2 scaling
+\end{keyword}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{Overview}
+Existing DAO models struggle with balancing transparency requirements with participant privacy protection. These systems encounter vulnerabilities, including Sybil attacks, privacy leakage, and incentive misalignment, while working to maintain effective governance at scale. Maintaining decentralised governance while scaling DAOs has led to inefficiencies in decision-making and overall coordination \cite{rikken2019governance,faqir2021scalable}. 
+Our PnR DAO model uses a dual-NFT architecture that separates identity verification from transaction privacy. This design enables flexible governance where participants interact securely while maintaining accountability through reputation-based mechanisms.
+
+Blockchain enables trustless digital interactions through decentralised consensus and governance structures since Bitcoin was introduced \cite{nakamoto2008bitcoin}. This decentralised ledger technology has enabled innovations, including smart contracts, decentralised finance protocols, and Decentralised Autonomous Organisations. DAOs operate without traditional hierarchical structures, using blockchain transparency and immutability to create trustless collaborative environments \cite{wang2019decentralized}.
+
+Concurrently, Non-fungible Tokens function as blockchain applications extending beyond digital art and collectables. Their potential encompasses access control, identity management, and governance in decentralised systems \cite{wang2021non}. The unique properties of NFTs, particularly their non-fungibility and programmability, position them as ideal candidates for representing membership, voting rights, and governance-related assets in DAOs.
+
+Table \ref{table:notations} defines the notation used in the PnR DAO model.
+\begin{table}[htbp]
+\centering
+\caption{Mathematical Notations for PnR DAO Model}
+\label{table:notations}
+\begin{tabular}{cl}
+\toprule
+\textbf{Notation} & \textbf{Definition} \\
+\midrule
+$PK_i, SK_i$ & Public and private key pair for participant $i$ \\
+$ID_i$ & Real-world identity of participant $i$ \\
+$C_i$ & Cryptographic commitment to identity $ID_i$ \\
+$r_i$ & Random nonce for commitment masking \\
+$ZKP(x,w)$ & Zero-knowledge proof for statement $x$ with witness $w$ \\
+$Enc(m), Dec(c)$ & Encryption and decryption functions \\
+$NFT_{auth}$ & Authentication NFT (ERC-721) \\
+$NFT_{priv}$ & Private interaction NFT (ERC-1155) \\
+$T_j$ & Token type $j \in \{1,2,3,4,5\}$ for interaction categories \\
+$DKYC(\cdot)$ & Decentralized identity verification function \\
+$MintNFT(\cdot)$ & NFT minting function \\
+$P_{remove}^i$ & Proposal to remove participant $i$ \\
+$V_j$ & Vote cast by member $j$ \\
+$Q$ & Quorum threshold for proposal passage \\
+$R_i(t)$ & Reputation score of participant $i$ at time $t$ \\
+$L_{rep}, G_{cheat}$ & Reputation loss and cheating gain functions \\
+$Deal_{id}$ & Private deal contract with identifier $id$ \\
+$S, D$ & Service amount and deadline parameters \\
+$Collateral$ & Required collateral deposit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related Work and Research Context}
+Recent work on DAO governance has produced large-scale empirical evidence of the problems our model targets. Han, Lee, and Li \cite{han2026dao} studied voting data from 570 DAOs and showed that ownership concentration lowers platform growth, while mechanisms that lock tokens and reward sustained participation soften the effect. Falk et al. \cite{falk2024engagement} found that voter participation is heavily concentrated; across major DAOs such as Aave, Compound, Lido, and Uniswap, the number of active voters who could swing a typical decision is small. Sharma et al. \cite{sharma2024daos} analysed 100 DAOs and reported that broader grassroots participation and lower variance in voting power go together with higher decentralisation. These findings match the longer-standing critique that token-weighted governance tends toward plutocracy rather than merit \cite{barbereau2023dao}, and they motivate an identity layer that gives each verified participant equal standing.
+
+On the identity side, Sybil resistance remains the open problem. Douceur's original analysis \cite{douceur2002sybil} showed that without a trusted authority, a single entity can forge many identities, and structure-based detection methods such as SybilFrame \cite{gao2015sybilframe} inferred fake accounts from social-graph features but did not by themselves bind an on-chain identity to a real person. Soulbound, non-transferable tokens have since been proposed as a way to anchor reputation and membership to a single account \cite{weyl2022desoc}; we build on that idea for the $NFT_{auth}$ token.
+
+For privacy, Hawk \cite{kosba2016hawk} showed that smart contracts can keep transactional data off the public ledger while still proving correctness with zero-knowledge proofs, and broader reviews have surveyed the privacy techniques available for blockchain systems \cite{bernabe2019privacy}. We use the same primitives, commitments and zero-knowledge proofs, but apply them to the narrower problem of concealing member identity until misconduct forces disclosure. Our earlier surveys set out the privacy concerns of permissionless blockchains and the candidate solutions that motivated this design \cite{bayan2023exploring,bayan2025permissionless}.
+
+The incentive side of our model rests on reputation rather than payment. Reputation-based cooperation has a long theoretical history: under indirect reciprocity, agents cooperate to protect a reputation that others can observe, and this sustains cooperation in large populations \cite{nowak2005reciprocity}. Banach's Punishment not Reward architecture \cite{banach2021blockchain} carried this idea into blockchain design, replacing token rewards with the threat of reputational loss and service denial. Khan et al. \cite{khan2020governance} modelled blockchain governance as a strategic game and argued for Nash-equilibrium reasoning when choosing governance rules, which is the lens we use later for the deterrence condition. Surveys of blockchain scaling solutions \cite{zhou2021layer2} have documented the cost reductions that make frequent governance operations affordable away from the Ethereum mainnet.
+
+What none of these lines of work provides is a single architecture that ties them together. We combine soulbound authentication, commitment-based privacy with conditional disclosure, graduated reputation punishment, and layer-2 deployment into one operational design, and we measure the gas cost of the resulting contracts directly rather than estimating it.
+
+\subsection{Challenges in Current DAO Models and Alternative Solutions}
+Despite the promise of DAOs in creating transparent and participatory governance structures, several fundamental challenges persist that limit their practical adoption and effectiveness.
+Traditional DAO models are highly dependent on token-based incentives, which create short-term speculative behaviour and misalign participant interests with long-term organisational goals \cite{liu2021game,barbereau2023dao}. Token-centric governance favours wealth over merit. The public nature of blockchain transactions poses serious privacy concerns, as every interaction, vote, and contribution remains permanently visible, potentially deterring participation in privacy-sensitive domains and exposing participants to various forms of attack or coercion \cite{bernabe2019privacy}.
+
+DAOs remain vulnerable to Sybil attacks in which single entities create multiple identities to gain disproportionate network influence \cite{douceur2002sybil, gao2015sybilframe}. Current identity management solutions struggle to balance Sybil resistance with user privacy preservation while maintaining decentralised principles \cite{gao2015sybilframe}. As DAOs grow in size and complexity, they face scalability issues in both transaction throughput and governance efficiency, with decision-making in large, diverse groups becoming slow and costly, particularly on blockchain networks with high transaction fees \cite{el2021sogno}.
+
+\subsection{The Punishment not Reward Paradigm}
+To address these challenges, this paper presents a DAO model based on the Punishment not Reward paradigm \cite{banach2021blockchain} and develops the PnR DAO architecture set out in the first author's thesis \cite{bayan2025privacy}. The PnR approach shifts focus from financial rewards to reputation-based incentives and deterrents to create sustainable and aligned governance structures. By prioritising long-term reputation over short-term economic gain, the PnR paradigm aligns participant behaviour with organisational long-term objectives.
+The PnR approach follows the principle:
+\begin{equation}
+    \text{Loss}_{\text{reputation}} \gg \text{Gain}_{\text{cheating}}
+    \label{eq:pnr_principle}
+\end{equation}
+This inequality ensures that potential losses from reputational damage and service denial far outweigh gains from system manipulation. The architecture targets applications where participants derive substantial value from system participation and hold real reputational stakes, making exclusion threats or identity disclosure effective deterrents.
+
+\subsection{NFT-Based Authentication and Privacy}
+Non-Fungible Tokens address fundamental limitations of fungible token governance. Traditional DAOs use fungible tokens where voting power correlates with holdings, creating plutocratic structures that contradict merit-based participation. Token transferability enables participants facing sanctions to circumvent punishment by moving tokens to alternative addresses. NFTs provide essential properties for PnR governance through non-fungibility and programmable characteristics. Each participant receives exactly one authentication NFT, establishing equal participation rights independent of financial capacity. The unique identifier properties enable sophisticated identity management while supporting a balance between privacy and accountability through programmable metadata that embeds cryptographic commitments to identities and reputation scores.
+
+\subsection{Dual NFT structure}
+Given these NFT advantages, we design a dual-token system that separates identity management from transaction privacy, addressing both Sybil resistance and confidentiality needs while supporting the soulbound characteristics necessary for preventing unauthorised transfers that could circumvent punishment mechanisms. The dual smart contract architecture implements distinct token standards optimised for their respective functions. $NFT_{auth}$ tokens follow the Ethereum Request for Comments 721 (ERC-721)\footnote{ERC-721 Non-Fungible Token Standard: \url{https://eips.ethereum.org/EIPS/eip-721}}, providing unique, non-transferable authentication credentials. Each verified participant receives exactly one $NFT_{auth}$ token that cannot be duplicated or transferred, ensuring persistent identity tracking essential for punishment mechanisms. The ERC-721 uniqueness properties prevent Sybil attacks by enforcing one-token-per-verified-identity constraints while supporting soulbound characteristics through function overrides that revert all transfer operations.
+$NFT_{priv}$ tokens use the ERC-1155 multi-token standard\footnote{ERC-1155 Multi Token Standard: \url{https://eips.ethereum.org/EIPS/eip-1155}}, providing participants with access to five distinct interaction categories. Each token type serves specific governance functions within the PnR framework, formally defined as:
+\begin{equation}
+T_{priv} = \{T_1, T_2, T_3, T_4, T_5\}
+\end{equation}
+where $T_1$ represents service deal tokens for standard private transactions, $T_2$ denotes high-risk deal tokens requiring collateral deposits, $T_3$ corresponds to dispute record tokens maintaining soulbound conflict histories, $T_4$ represents completion record tokens proving successful transaction fulfilment, and $T_5$ denotes reputation tokens tracking member standing within the DAO.
+
+The token type differentiation allows graduated punishment mechanisms where specific interaction categories can be restricted while preserving access to others. A member facing sanctions for high-risk transaction violations can be prohibited from $T_2$ tokens while maintaining access to $T_1$ interactions, providing proportional consequences aligned with behavioural modification rather than complete exclusion. The ERC-1155 standard supports batch operations for gas-efficient processing and programmable metadata for encoding transaction-specific parameters.
+
+
+\subsection{Privacy-Preserving Governance and Research Contributions}
+Governance in our model operates through smart contracts that manage reputation and administer punitive measures, such as conditional identity disclosure or service denial. This approach deters malicious behaviour while preserving privacy under normal circumstances. Identity privacy in the deployed system rests on commitment schemes: a member commits to their real identity at onboarding, and the commitment is opened only when governance votes to disclose it. Zero-knowledge proofs and secure multi-party computation are the natural way to extend this to private voting and joint decision-making without a trusted party, which we set out as a design and leave to future work \cite{kosba2018xjsnark}.
+This paper addresses three research questions: how NFTs can serve both authentication and privacy-preserving interaction in a DAO, what the security and privacy implications of a PnR paradigm are in a blockchain DAO, and how our model compares with existing DAO frameworks on governance efficiency, privacy preservation, and incentive alignment.
+
+The main contributions are a DAO model that integrates NFT-based authentication with privacy-preserving mechanisms for the PnR paradigm, an on-chain commitment scheme for concealing and conditionally revoking participant identities, an analysis comparing permissionless and permissioned blockchains for the implementation, and a working implementation deployed and source-verified on Base mainnet, with the cost of every governance operation measured on the live network.
+Our methodology combines analysis with a real deployment. We began with a review of the literature
+in Section 1.1 to identify gaps in existing DAO models and privacy-preserving techniques. We then specified the PnR DAO model and its mechanisms, deployed the contracts on Base, an Ethereum Layer 2, and measured the cost of each governance operation on the live network against existing DAO implementations.
+
+The rest of the paper is as follows. The present section has reviewed the related literature, stated the research questions, and summarised our contributions. Section 2 establishes the cryptographic foundations and privacy techniques underlying our model. Section 3 presents the proposed PnR DAO architecture, detailing user onboarding, governance mechanisms, and private transaction protocols. Section 4 describes implementation decisions, including blockchain platform selection, smart contract optimisation, and evaluation methodology. Section 5 gives the threat model and the security, privacy, and deterrence analysis. Section 6 reports the empirical cost results and the measured gas of our contracts. Section 7 concludes with contributions, limitations, and future directions.
+
+\section{Preliminaries}
+This section introduces key cryptographic concepts and techniques underlying our DAO model, focusing on privacy-preserving mechanisms that address transparency challenges inherent in permissionless blockchains, particularly those based on the Ethereum Virtual Machine.
+\subsection{Cryptographic Foundations}
+Public key cryptography forms the foundation of secure communication in our DAO model. Each participant $P_i$ in the DAO system is associated with a key pair $(pk_i, sk_i)$, where $pk_i$ represents the public key and $sk_i$ the corresponding private key. The key generation process can be formally described as a probabilistic algorithm $KeyGen$:
+\begin{equation}
+    (pk_i, sk_i) \leftarrow KeyGen(1^\lambda)
+\end{equation}
+where $\lambda$ is the security parameter determining key length, the public key $pk_i$ is derived from the private key $sk_i$ using a one-way function $f$ such that $pk_i = f(sk_i)$, where the one-way property ensures computational infeasibility of deriving $sk_i$ from $pk_i$.
+For secure message exchange, we employ asymmetric encryption where, given a message $m$ and recipient's public key $pk_R$, the encryption process is defined as $c = E_{pk_R}(m)$, where $E$ represents the encryption algorithm and $c$ the resulting ciphertext. The decryption process using the recipient's private key follows $m = D_{sk_R}(c)$, where $D$ represents the decryption algorithm.
+
+Commitment schemes are central to our DAO's identity management, allowing parties to commit to chosen values while keeping them hidden, with the ability to reveal committed values later. For a value $x$ and a random value $r$, the commitment is computed as $C = Commit(x, r)$, and to open the commitment, one reveals $x$ and $r$ such that $b = Open(C, x, r)$, where $b$ indicates whether the opening is valid. In our DAO model, we use commitment schemes to hide real identities of participants through $C_i = com(ID_i; r_i)$, where $ID_i$ represents the real-world identity of participant $i$ and $r_i$ introduces randomness to mask $ID_i$.
+
+\subsection{Advanced Privacy Techniques}
+ZKPs are cryptographic protocols allowing one party to prove to another that a statement is true without revealing information beyond the statement's validity \cite{goldwasser1989knowledge}. Formally, a zero-knowledge proof system for language $L$ consists of algorithms $(P, V)$ where $P$ represents the prover and $V$ the verifier. For statement $x$ and witness $w$, the interaction between $P$ and $V$ is denoted as $\langle P(x, w), V(x) \rangle \rightarrow \{0, 1\}$, where the output is one if the verifier accepts the proof and zero otherwise.
+Secure MPC enables groups of parties to compute functions over their inputs while maintaining the privacy of their inputs jointly. For $n$ parties with inputs $x_1, \ldots, x_n$ and function $f$, an MPC protocol computes $y = f(x_1, \ldots, x_n)$ such that no party learns anything about other parties' inputs beyond what can be inferred from output $y$.
+
+Fully Homomorphic Encryption (FHE) allows computations on encrypted data without decrypting it \cite{gentry2009fully}. For encryption scheme $(KeyGen, Enc, Dec)$, FHE provides additional algorithms $Eval$ and $Translate$ such that for any function $f$:
+\begin{equation}
+Dec(Translate(Eval(f, Enc(x_1), \ldots, Enc(x_n)))) = f(x_1, \ldots, x_n)
+\end{equation}
+These techniques serve distinct purposes within our DAO model. ZKPs verify statements about known data efficiently without information leakage, but are unsuitable for joint computations. MPC enables collective decision-making on private inputs, facilitating joint computation without trusting other parties, but with computational intensity for complex functions. FHE allows arbitrary computations while maintaining confidentiality, but with high computational overhead, reserved for specific scenarios requiring complex computations on encrypted DAO data.
+
+\section{The PnR DAO Model}
+Figure \ref{fig:pnr_dao_overview} gives the architecture of the PnR DAO model, which combines Banach's PnR principles with our dual smart contract design and a Layer 2 deployment. Reading the figure from bottom to top: participants join through the DKYC onboarding flow (steps 1--3), the governance layer manages reputation and punishment, the two NFT contracts implement membership and private deals, and everything runs on Base, which settles to Ethereum.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{figure_architecture.png}
+\caption{Architecture of the PnR DAO model. Yellow elements are this work's contributions: the dual $NFT_{auth}$/$NFT_{priv}$ contracts and the onboarding flow in steps (1)--(3), where a participant's real identity passes DKYC with Sybil screening, is bound to a wallet address through the commitment $C_i = com(ID_i; r_i)$, and is admitted by minting a soulbound membership token. Blue elements are the foundations the design builds on: the PnR governance layer with its reputation, graduated punishment, and conditional disclosure mechanisms, and the Base rollup that settles to Ethereum.}
+\label{fig:pnr_dao_overview}
+\end{figure}
+Our primary contributions, the yellow elements of Figure \ref{fig:pnr_dao_overview}, include the dual smart contract approach that separates membership authentication through $NFT_{auth}$ tokens from private transaction facilitation via $NFT_{priv}$ tokens. The bottom row of the figure shows the onboarding flow: a participant's real identity $ID_i$ passes DKYC verification, backed by Sybil detection, and is bound to a wallet address $U_i$ through the commitment $C_i$; minting the soulbound membership token then admits the participant to governance. Once admitted, members interact through the two NFT contracts in the middle of the figure, with $NFT_{priv}$ tokens carrying confidential deals while the governance layer keeps reputation and punishment attached to the persistent $NFT_{auth}$ identity.
+
+\subsection{User Onboarding and Authentication}
+In the onboarding process, each participant $U_i$ joins the DAO by generating a unique wallet address and authenticating their identity through a decentralised KYC procedure (DKYC). This process ensures that only verified participants can mint their $NFT_{auth}$ token and gain access to DAO functionalities. Let $U = \{U_1, U_2, \dots, U_n\}$ represent the set of $n$ participants seeking to join the DAO. Each participant $U_i$ generates a wallet address represented by their public key $PK_i$ and corresponding private key $SK_i$, where the public key serves as the participant's pseudonymous identifier within the DAO, while the private key signs transactions and proves ownership.
+The real identity of each participant $U_i$ is denoted as $ID_i$, which is not directly linked to their wallet address $PK_i$ on-chain to maintain privacy. The mapping between real identities and wallet addresses is represented as $PK_i = genPK(ID_i)$, where $ID_i$ corresponds to the real identity of participant $U_i$.
+To authenticate real identities, a decentralised KYC process is employed. The DKYC procedure is a function that verifies the real identity $ID_i$ of participant $U_i$ and returns a boolean value indicating verification success:
+
+\begin{equation}
+DKYC(ID_i) = 
+\begin{cases} 
+1, & ID_i \text{ is verified} \\
+0, & ID_i \text{ is not verified}
+\end{cases}
+\end{equation}
+The DKYC process can be implemented using various techniques, such as ZKPs or secure MPC, to ensure the privacy and security of participants' real identities during verification. Once a participant $U_i$ completes the DKYC process, they can interact with the DAO's smart contract to mint their $NFT_{auth}$ token through:
+
+\begin{equation}
+NFT_{auth}^{U_i} = MintNFT_{auth}(PK_i, DKYC(ID_i))
+\end{equation}
+where $NFT_{auth}^{U_i}$ represents the authentication token minted for participant $U_i$, and $MintNFT_{auth}$ is the smart contract function that mints the token based on the participant's public key and DKYC verification result.
+
+\subsection{Governance Mechanisms}
+The governance mechanism in the PnR DAO manages participants through reputation and, where needed, denial of service: a member who loses standing can be restricted or removed rather than fined or rewarded. The DAO operates as a consortium where $NFT_{auth}$ token holders provide and receive services.
+When a participant $U_i$ is identified as a Sybil account or violates DAO rules, any member can initiate a proposal to remove the offending participant. The proposal includes setting a quorum threshold, typically 50\% or 65\%, and determining the minimum number of votes required for proposal passage. Let $P_{remove}^{U_i}$ denote the proposal to remove participant $U_i$, represented as $P_{remove}^{U_i}(U_i, Q, T)$, where $Q$ represents the quorum threshold and $T$ the deadline for the voting process.
+All members holding $NFT_{auth}$ tokens are eligible to vote on proposals. The voting process takes the proposal and votes cast by members as input and returns the decision:
+\begin{equation}
+Vote(P_{remove}^{U_i}, V) = 
+\begin{cases}
+1, &  \sum_{j=1}^{n} V_j \geq Q \cdot n \\
+0, &  \sum_{j=1}^{n} V_j < Q \cdot n
+\end{cases}
+\end{equation}
+where $V = \{V_1, V_2, \dots, V_n\}$ represents votes cast by $n$ members, with $V_j = 1$ indicating a vote in favor and $V_j = 0$ indicating opposition.
+If votes in favour reach or exceed the quorum threshold by the deadline, the proposal is approved, and the DAO smart contract automatically executes the $RemoveMember$ function. Upon successful removal, the participant's $NFT_{auth}$ token is burned, revoking their access rights and privileges within the DAO. To prevent removed participants from rejoining or transferring tokens to other identities, the concept of soulbound tokens ensures that authentication NFTs are non-transferable and permanently bound to specific identities.
+
+\subsection{Privacy Preservation Through Commitment Schemes}
+Commitment schemes provide robust methods to manage identity privacy within the DAO while allowing identity revocation when necessary. A cryptographic commitment $C_i$ to an attribute $x_i$ binds an entity to the attribute value without revealing it, and we adapt this approach to protect identity data within the DAO \cite{pedersen1991commitment}.
+For member identities, this property enables private commitment to real-world identity $ID_i$ via $C_i = com(ID_i; r_i)$, where $r_i$ introduces randomness to mask $ID_i$. Later, $C_i$ can be opened to prove identity ownership. Commitments enable identity concealment until punishment votes reach the threshold, triggering forced disclosure of committed values. This preserves privacy while ensuring that misbehaving members can ultimately be deanonymised if required.
+
+\subsection{Private Transactions and Dispute Resolution}
+Within the PnR DAO, participants can engage in transactions, deals, or other on-chain activities requiring privacy through the $servicePrivateDeal$ smart contract. To initiate private deals, two or more participants mint $NFT_{priv}$ tokens using the smart contract, providing information including participants involved, service amount, deadline for completion, and payment type, typically regulated stablecoins.
+
+The $NFT_{priv}$ token represents the service deal, similar to liquidity NFTs in Decentralised Finance (DeFi) applications. The buyer deposits payment to the smart contract, which holds funds in escrow until service completion. The service provider performs agreed-upon services and marks completion before the specified deadline. If service is completed satisfactorily and on time, the buyer confirms completion and payment is released. However, if the service is not completed or is unsatisfactory, the buyer can initiate dispute resolution processes within the DAO.
+The dispute resolution mechanism ensures fairness and transparency in conflict resolution. When disputes arise, structured processes address grievances, ensuring all parties receive equitable treatment. The process follows four stages: (1) initiation, where aggrieved parties submit complaints with evidence; (2) mediation, where DAO members facilitate resolution through negotiation; (3) voting, where members review evidence and vote on outcomes; and (4) enforcement, where smart contracts execute the voted decision through refunds, penalties, or access revocation.
+
+\subsection{Enhanced Transaction Categories and Collateral Requirements}
+Private deals in the PnR DAO are created through the \texttt{createPrivateDeal} function, which requires the interaction type to be specified. High-risk transactions, identified by token type $T_2$, mandate collateral deposits calculated as 10\% of transaction value to discourage frivolous disputes and ensure participant commitment. The mathematical relationship governing collateral requirements follows:
+\begin{equation}
+Collateral_{required} = \begin{cases}
+0 & \text{if } TokenType = T_1 \\
+\lfloor 0.1 \times TransactionValue \rfloor & \text{if } TokenType = T_2
+\end{cases}
+\end{equation}
+The buyer deposits payment plus required collateral to the smart contract through escrow functionality. Upon successful completion, payment transfers to the seller while collateral returns to the buyer. Dispute initiation results in temporary reputation penalties for both parties pending resolution, with penalties calculated as:
+\begin{equation}
+Reputation_{penalty} = \max(0, CurrentReputation - 2)
+\end{equation}
+Completion of private deals results in a five-point increase in reputation for service providers and a one-point increase for buyers, establishing incentive structures that reward successful collaboration while maintaining a punishment focus for violations.
+
+\subsection{Research Methodology}
+We take an empirical approach, combining blockchain data analysis with a live deployment to evaluate the PnR DAO architecture. Our methodology encompasses transaction data collection from deployed DAOs, gas consumption analysis of our dual NFT contracts, and comparative assessment against existing governance implementations.
+The empirical analysis collected 150 governance transactions from established DAOs during January-March 2024, spanning Ethereum mainnet (75 transactions from MakerDAO, Compound, and Uniswap), Arbitrum Layer 2 (25 transactions), and Polygon networks (50 transactions). Transaction records include gas consumption, execution prices, and timestamps matched with historical ETH prices for accurate cost calculation. This dataset establishes baseline governance costs across different blockchain architectures. The dataset plays two roles in the evaluation. It shows what governance costs in production systems that offer none of the mechanisms our model adds, since no DAO in the sample has Sybil resistance, identity privacy, or an on-chain punishment mechanism (Table \ref{tab:dao_governance_comparison}), and it gives the yardstick against which we price those mechanisms, because our own transactions on Base are measured and priced in exactly the same way.
+
+
+\begin{table*}[ht]
+\centering
+\caption{Governance cost: empirical data from existing DAOs and the measured cost of our PnR DAO on Base mainnet. Only the Ethereum L1 row for our contracts is projected (from the same measured gas); the Base row is real.}
+\label{tab:dao_governance_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\textbf{Implementation} & \textbf{Sample} & \textbf{Vote Cost} & \textbf{Cost Range} & \textbf{Sybil} & \textbf{Privacy} & \textbf{Punishment} & \textbf{Token} \\
+ & \textbf{Size} & \textbf{Mean (USD)} & \textbf{Min-Max (USD)} & \textbf{Resistance} & \textbf{Features} & \textbf{Mechanism} & \textbf{Standard} \\
+\hline
+\multicolumn{8}{|c|}{\textit{\textbf{Ethereum Mainnet - Empirical Data (Jan-Mar 2024)}}} \\
+\hline
+MakerDAO & 25 & $0.89$ & $0.15-3.34$ & None & None & None & ERC-20 \\
+Compound & 25 & $0.33$ & $0.08-1.21$ & None & None & None & ERC-20 \\
+Uniswap & 25 & $0.15$ & $0.025-0.67$ & None & None & None & ERC-20 \\
+\hline
+\textbf{L1 Weighted Avg} & \textbf{75} & $\mathbf{0.46 \pm 0.15}$ & $\mathbf{0.025-3.34}$ & \textbf{None} & \textbf{None} & \textbf{None} & \textbf{ERC-20} \\
+\hline
+\multicolumn{8}{|c|}{\textit{\textbf{Layer 2 Networks - Empirical Data (Jan-Mar 2024)}}} \\
+\hline
+Arbitrum DAO & 25 & $0.0061 \pm 0.0005$ & $0.005-0.008$ & None & None & None & ERC-20 \\
+Polygon (general tx) & 50 & $0.0037 \pm 0.0016$ & $0.0002-0.03$ & None & None & None & Various \\
+\hline
+\multicolumn{8}{|c|}{\textit{\textbf{PnR DAO - Measured on Base Mainnet (this work)}}} \\
+\hline
+PnR DAO (Base L2, measured) & 22 & $0.0034$ & $0.0019-0.0089$ & Yes & Yes & Yes & ERC-721/1155 \\
+PnR DAO (Ethereum L1, projected) & n/a & $3.74^*$ & $2.3-16.3^*$ & Yes & Yes & Yes & ERC-721/1155 \\
+\hline
+\multicolumn{8}{|c|}{\textit{\textbf{Cost Reduction Analysis}}} \\
+\hline
+\multicolumn{3}{|l|}{Arbitrum vs Ethereum L1 (empirical):} & \multicolumn{5}{|c|}{98.7\% reduction (\$0.0061 vs \$0.46)} \\
+\multicolumn{3}{|l|}{Polygon vs Ethereum L1 (empirical):} & \multicolumn{5}{|c|}{99.2\% reduction (\$0.0037 vs \$0.46)} \\
+\multicolumn{3}{|l|}{PnR vote on Base vs.\ projected L1:} & \multicolumn{5}{|c|}{99.9\% reduction (\$0.0034 vs \$3.74)} \\
+\hline
+\end{tabular}
+}
+\begin{tablenotes}
+\scriptsize
+\item All rows are computed the same way: from the fee actually paid by each on-chain transaction, priced in USD at the ETH price on the day of execution. For the existing DAOs the transactions are castVote calls collected from their governor contracts (Polygon: general transactions as a proxy, since those DAOs vote off-chain); for the PnR DAO they are the 22 transactions we ourselves executed on Base, covering all eight operation types from identity verification to onboarding.
+\item In the PnR rows, the mean column is the measured cost of a vote (74{,}862 gas), matching the vote-cost columns above; the range spans the cheapest operation (identity verification, 46{,}212 gas) to the most expensive (private-deal creation and onboarding, about 326{,}000 gas).
+\item $^*$ The Ethereum L1 row is the only projected figure: the same measured gas priced at 25 gwei and ETH\,$\approx$\,\$2{,}000, to show why L1 is impractical. PnR operations use more gas than ERC-20 votes, so they only become practical on Layer 2; this motivates the L2 deployment rather than contradicting it.
+\item Empirical vote costs include 95\% confidence intervals where applicable. PnR features: Sybil resistance via DKYC, identity privacy via commitments (zero-knowledge voting designed as an extension), graduated punishment via reputation.
+\end{tablenotes}
+\end{table*}
+
+
+For the PnR DAO evaluation, we deployed the contracts on Base mainnet (\texttt{PnRDAO} at \addr{0x7f09e59FEd0d80be8A093065C60A98B5C6BFd2dD}, with the source verified on BaseScan) and ran the full set of governance operations as real transactions (Solidity 0.8.19, optimizer enabled, OpenZeppelin 4.9.6). The gas in Table \ref{tab:measured_gas} is read from those on-chain receipts, not projected. Section 6.3 reports the per-operation measurements. In brief, every operation cost a fraction of a cent on Base, the full sequence of twenty-two transactions cost about \$0.11 in total, and the same gas priced at Ethereum mainnet conditions would run to several dollars per operation, which is why frequent governance on L1 is impractical.
+
+\section{Implementation Details}
+Having set out the design, we turn to the deployment. The implementation combines the on-chain contracts with Layer 2 deployment and off-chain components for identity verification. The code, deployed and source-verified on Base, is available online\footnote{Source code: \url{https://github.com/tbayan/PnR_DAO/tree/main}. Verified on-chain source: \url{https://basescan.org/address/0x7f09e59FEd0d80be8A093065C60A98B5C6BFd2dD#code}}.
+
+\subsection{Blockchain Platform Selection Criteria}
+A critical contribution of this research involves the systematic evaluation and selection of appropriate blockchain platforms for implementing the PnR DAO model. This selection process required an analysis of blockchain platforms, including Ethereum mainnet, Bitcoin, Hyperledger Fabric, Corda, Solana, and various Layer 2 solutions, evaluated against specific criteria essential for privacy-preserving governance implementation.
+
+The evaluation framework encompasses security robustness, organisational adoption patterns, attack resistance, developer ecosystem maturity, transaction costs, and infrastructure requirements. Security robustness was assessed through analysis of consensus mechanisms and their resistance to various attack vectors. Bitcoin and Ethereum demonstrate exceptional security through proof-of-work and proof-of-stake mechanisms, with Bitcoin requiring 51\% hash rate control for attacks and Ethereum requiring large stake holdings for consensus manipulation \cite{nakamoto2008bitcoin,buterin2013ethereum}. However, these platforms suffer from scalability limitations and high transaction costs that impede practical DAO governance implementation.
+
+Hyperledger Fabric and Corda, while offering enterprise-grade privacy features, require permissioned network establishment and heavy infrastructure investment. These platforms necessitate dedicated staff for environment setup, ongoing maintenance, and network coordination, creating barriers for decentralised organisations seeking autonomous operation. Their consortium-based governance models also conflict with the open participation principles central to DAO implementations.
+Solana offers high throughput and low transaction costs but faces concerns regarding decentralisation and network stability, with several network outages raising questions about reliability for critical governance applications.\footnote{Solana architecture: \url{https://solana.com/solana-whitepaper.pdf}. Network status history: \url{https://status.solana.com}} The platform's relatively newer ecosystem lacks the maturity and battle-tested reliability required for handling major organisational decisions and financial transactions.
+Among the Layer 2 options we distinguish between sidechains and rollups because the distinction matters for the security claim. Polygon PoS, which we use as a cost baseline from existing systems, is a sidechain with its own validator set: it checkpoints to Ethereum but does not inherit Ethereum's security for its own state. A rollup, by contrast, posts its transaction data and state commitments to Ethereum and lets any honest party challenge an invalid state, so funds and state are secured by the L1. For our own deployment, we therefore chose Base, an optimistic rollup built on the OP Stack.\footnote{Base documentation: \url{https://docs.base.org}} Base settles to the Ethereum mainnet, so it genuinely inherits L1 security rather than running a separate trust domain, and it is among the more recent and actively used Layer 2 networks, which keeps the comparison current. It also gives the model access to Ethereum's developer ecosystem and tooling, the largest in the space, and to the established stablecoin and DeFi infrastructure the private-deal mechanism relies on.
+
+Attack resistance remains robust due to inheritance from Ethereum's security guarantees, while adding additional layers of protection through Layer 2 consensus mechanisms. Transaction costs are far lower than on mainnet Ethereum, enabling practical implementation of frequent governance operations, including voting, proposal submission, and reputation updates without prohibitive fees.
+Infrastructure requirements are minimal as Layer 2 solutions eliminate the need for cold start procedures, dedicated infrastructure procurement, or specialised staff for environment setup. Organisations can deploy governance systems immediately, requiring no large upfront investment or technical expertise. The interoperability with Ethereum's established DeFi ecosystem enables direct integration with existing financial infrastructure and token standards.
+
+
+\subsection{Smart Contract Architecture and Optimisation}
+The deployed implementation consists of three Solidity contracts (we used Solidity compiler 0.8.19): \texttt{PnRDAO}, which holds the governance, deal, escrow, and punishment logic; \texttt{AuthenticationNFT}, the soulbound ERC-721 membership token; and \texttt{PrivateInteractionNFT}, the ERC-1155 contract for the five deal-token types. This is the code that is live and source-verified on Base mainnet. Two cryptographic features in the design are not part of this deployment, and we mark them as such: the zero-knowledge voting in Algorithm \ref{alg:privacy_voting}, which would hide vote content, and a Huff rewrite of the batch reputation loop in Algorithm \ref{alg:huff_reputation}.
+
+Algorithm \ref{alg:privacy_voting} sets out a privacy-preserving voting mechanism that combines off-chain identity verification with on-chain voting and uses a zk-SNARK and a nullifier for anonymous yet verifiable participation. We include it as the intended extension of the model; the deployed contract records votes in the clear with one vote per verified member, so adding this zero-knowledge layer is future work rather than a delivered feature \cite{kosba2016hawk}.
+
+\begin{algorithm}[H]
+\caption{Privacy-preserving DAO voting (proposed extension)}
+\label{alg:privacy_voting}
+\begin{algorithmic}
+\Procedure{InitiateProposal}{$d, q, \tau$}
+    \State $id \gets \Call{Hash}{d, t}$
+    \State $\rho \gets \Call{MerkleRoot}{\mathit{members}}$
+    \State \Call{Store}{$id, \rho, q, \tau$}
+\EndProcedure
+\Procedure{CastVote}{$id, v, \pi, \eta$} \Comment{$v$: vote, $\pi$: proof, $\eta$: nullifier}
+    \Require \Call{Verify}{$\pi, \rho$} \textbf{and} $\eta \notin \mathit{used}[id]$
+    \State $c \gets \Call{Commit}{v}$
+    \If{\Call{VerifyZK}{$v \in \{0,1\}, \pi, \eta$}}
+        \State $\mathit{used}[id] \gets \mathit{used}[id] \cup \{\eta\}$
+        \State \Call{UpdateTally}{$id, c$}
+    \EndIf
+\EndProcedure
+\Procedure{FinalizeVote}{$id$}
+    \Require $t \geq \mathit{deadline}[id]$
+    \State $(n, \mathit{yes}) \gets \Call{Tally}{id}$
+    \State \Return $(n \geq q) \;\textbf{and}\; (\mathit{yes} > n/2)$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm \ref{alg:huff_reputation} sketches a Huff version of the batch reputation update. Writing this loop in Huff rather than Solidity removes the bytecode the compiler adds around storage writes, which is where most of the gas in a tight update loop goes, so it is a natural target for hand optimisation in a system that updates reputation often.\footnote{Huff language compiler and documentation: \url{https://github.com/huff-language/huff-rs}} We include it as a proposed optimisation; the gas figures reported in this paper are for the Solidity contracts we actually measured, and a Huff rewrite is left for future work.
+
+\begin{algorithm}[H]
+\caption{Huff-optimised reputation update (proposed optimisation)}
+\label{alg:huff_reputation}
+\begin{algorithmic}
+\Function{UpdateReputation}{$\mathit{members}[], \mathit{scores}[]$}
+    \State CALLDATASIZE PUSH1 0x20 DIV
+    \State PUSH1 0x00 SWAP1
+    \For{JUMPDEST}
+        \State CALLDATALOAD DUP1 SLOAD ADD SWAP1 SSTORE
+        \State PUSH1 0x01 ADD DUP2 DUP2 LT JUMPI
+    \EndFor
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm \ref{alg:cross_chain} outlines the lock-and-mint pattern that moves assets between the Ethereum mainnet and Base. Our deployment does not add a custom bridge: it relies on Base's canonical bridge, which implements this pattern, so members settle on L1 security while running governance at L2 cost.
+
+\begin{algorithm}[H]
+\caption{Cross-chain asset transfer (canonical bridge pattern)}
+\label{alg:cross_chain}
+\begin{algorithmic}
+\Function{InitiateTransfer}{$a, m, \mathit{dst}, \mathit{rcpt}$}
+    \State $id \gets \Call{Hash}{a, m, t}$
+    \State \Call{Lock}{$a, m$}
+    \State $\pi \gets \Call{Prove}{id, \mathit{rcpt}, a, m}$
+    \State \Call{Emit}{$id, \pi$}
+\EndFunction
+\Function{CompleteTransfer}{$id, \pi$}
+    \Require \Call{Verify}{$\pi$}
+    \State $(\mathit{rcpt}, a, m) \gets \Call{Extract}{\pi}$
+    \State \Return \Call{Mint}{$\mathit{rcpt}, a, m$}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+To minimise gas costs, we employed advanced optimisation techniques, including storage optimisation using Merkle trees for large datasets with only root hashes stored on-chain, cutting storage costs while maintaining data integrity. Deploying on Base required only standard EVM contracts, since Base is EVM-equivalent, and the canonical bridge handles asset transfer between the mainnet and the rollup.
+
+
+
+\subsection{Regulatory Compliance and Sybil Detection}
+The PnR monitoring service maintains DAO integrity by collecting open data, creating milestone events, and comparing interactions to build datasets that help identify and avoid Sybil accounts. By continuously monitoring participant behaviour and engagement, the service ensures that only genuine participants benefit from DAO activities and resources.
+
+Our DAO model incorporates features designed to enhance regulatory compliance including non-transferable reputation NFTs that reduce potential to be considered securities under existing regulatory frameworks, decentralised KYC processes that allow regulatory compliance without compromising user privacy while aligning with Anti-Money Laundering and Know Your Customer requirements, transparent governance where all decisions and voting processes are recorded on-chain providing transparent audit trails, and compliant value transfer that facilitates value transfer using regulated stablecoins ensuring compliance with existing financial regulations.
+
+\section{Security and Privacy Analysis}
+This section sets out the threat model, then argues that each of the three guarantees the model claims: Sybil resistance, identity privacy with conditional disclosure, and deterrence of misconduct. We state what holds under the model's assumptions and, where a guarantee depends on a component we do not implement, we say so plainly.
+
+\subsection{Threat Model}
+We assume the contracts run on a Layer 2 network that inherits the safety and liveness of the Ethereum mainnet, so the adversary cannot rewrite finalised history or forge valid signatures. The adversary is otherwise a rational participant who can create many wallet addresses at no cost, can read everything on-chain, including all transactions and event logs, can observe the timing and ordering of transactions, and may collude with other members up to but not reaching the voting quorum. The adversary cannot break the underlying hash or commitment scheme and cannot defeat the DKYC check, which we treat as a trusted component. The adversary's goals are to gain disproportionate voting power, to learn the real-world identity behind an address, or to cheat in a deal and escape the consequences.
+
+\subsection{Sybil Resistance}
+Voting power in the PnR DAO does not come from tokens but from holding one $NFT_{auth}$ token, and a member can mint that token only after passing DKYC. The contract enforces one token per verified address and makes the token soulbound by reverting every transfer and approval path. An adversary who registers $k$ fresh addresses therefore gains nothing, because none of them can mint an authentication token without $k$ distinct identities clearing DKYC. The cost of a Sybil attack is thus the cost of obtaining $k$ real verified identities, not the negligible cost of generating $k$ key pairs, which is the property Douceur showed a system needs \cite{douceur2002sybil}. The residual risk sits entirely in the DKYC provider: if it can be fooled into verifying fake identities, the guarantee fails. We treat strengthening this step with decentralised identifiers as future work rather than claiming it is solved.
+
+\subsection{Identity Privacy and Conditional Disclosure}
+A member's real identity $ID_i$ is never written on-chain. The contract stores only the commitment $C_i = com(ID_i; r_i)$, where $r_i$ is a random nonce. The hiding property of the commitment means that, given $C_i$, the adversary cannot recover $ID_i$ or distinguish it from any other identity without $r_i$, and the binding property means the member cannot later open $C_i$ to a different identity. So, under normal operation, the link between a wallet and a person stays hidden, while the member can still prove membership through the soulbound token.
+
+Disclosure is conditional on governance. When a removal or identity-reveal proposal passes the quorum, the contract marks the member's commitments as revealed and emits the opening, which deanonymises only that member and only after a recorded vote. This is the accountability lever: privacy is the default, and it is withdrawn only by collective decision against a member who has been found to misbehave.
+
+We are deliberate about the limits of this guarantee. The commitment scheme hides the committed value, but it does not hide behavioural metadata. An adversary who watches the chain can still see which addresses transact with each other, when, and how often, and can try to link an address to an identity through timing or through off-chain information. The deployed contract does not hide vote content at all: each vote is recorded on-chain, and the proposed zero-knowledge voting in Algorithm \ref{alg:privacy_voting} would hide how a member votes but not that they voted. Quantifying resistance to this kind of linkage analysis needs an adversarial study with real transaction graphs, which we have not run; we therefore claim computational confidentiality of the committed identity under the hiding assumption of the commitment, not unlinkability of activity, and we list the stronger property as open.
+
+\subsection{Deterrence: A Game-Theoretic Argument}
+The PnR principle in Equation \ref{eq:pnr_principle} is that the reputational loss from misbehaving must outweigh the gain from it. We can make this concrete with the contract's own parameters. A member starts with a reputation of 100 and needs at least 50 to make proposals. A warning removes 10 points, a restriction removes 25, a dispute removes 2 from each party while it is open, and a completed deal returns 5 to the provider and 1 to the buyer. Removal burns the authentication token and, with an identity-reveal proposal, opens the commitment.
+
+Consider a member deciding whether to cheat on a deal. Cheating yields a one-time gain $G_{cheat}$, the value captured by not delivering. With probability $p$ the misconduct is detected and a proposal against the member passes. The expected cost of being caught is the reputation the member loses, the future deals they can no longer take once restricted or removed, and, in the worst case, the exposure of their real identity. Writing $V$ for the value the member places on continued participation and $D$ for the personal cost of disclosure, a rational member cooperates when
+\begin{equation}
+p \cdot (L_{rep} + V + D) > G_{cheat}.
+\end{equation}
+Two design choices push this inequality in the right direction. Because the authentication token is soulbound and bound to a DKYC identity, a removed member cannot cheaply return under a fresh address, so $V$ is a real loss rather than something recovered by re-registering. Because identity is committed rather than absent, $D$ is a credible threat that the DAO can carry out by vote. The graduated penalties let the DAO match the response to the offence, applying a warning or a restriction for a minor lapse and reserving removal and disclosure for serious or repeated misconduct, which keeps cooperation rational across a range of $G_{cheat}$ rather than only for the most extreme cases. This is the same logic that sustains cooperation under indirect reciprocity, where agents behave because others observe and remember their reputation \cite{nowak2005reciprocity}, applied here with reputation made explicit and enforcement automated.
+
+We do not claim this predicts real behaviour. The argument shows the incentives point toward cooperation under the model's assumptions; whether reputation loss actually deters people, and whether excluded members try to re-enter, are empirical questions that need deployment with real communities. We return to this in the limitations.
+
+\section{Results and Discussion}
+
+This section presents the empirical cost analysis from existing blockchain governance systems alongside the measured cost of our PnR DAO, which we deployed on Base mainnet. We collected transaction data from major DAO implementations to establish baseline costs, then set the real cost of our own operations against those benchmarks. The only figure we project rather than measure is what our contracts would cost on the Ethereum mainnet, which we derive from the same measured gas.
+
+\subsection{Data Collection Methodology}
+We gathered 150 governance transactions from established DAOs during January-March 2024 using blockchain explorer APIs. The dataset comprises three network categories: Ethereum mainnet governance operations (75 transactions from MakerDAO, Compound, and Uniswap), Arbitrum Layer 2 governance votes from Arbitrum DAO (25 transactions), and Polygon network operations representing general Layer 2 transaction patterns (50 transactions). 
+For Ethereum mainnet DAOs, we collected castVote transactions from verified governor contracts. Each transaction record includes gas consumption, gas price at execution time, and transaction timestamp. We matched transaction dates with historical ETH price data to calculate accurate USD costs at the time of execution rather than using current prices. This temporal matching accounts for ETH price volatility during the measurement period.
+Arbitrum DAO voting transactions follow similar collection procedures, with costs denominated in ETH given Arbitrum's use of Ethereum for gas payments. For Polygon, the absence of widely adopted on-chain governance systems led us to analyse general network transactions as representative samples. Polygon governance primarily occurs through off-chain mechanisms like Snapshot, with on-chain execution handled through multisig operations rather than direct community voting. The Polygon sample, therefore, represents baseline Layer 2 transaction costs applicable to governance operations.
+
+\subsection{Statistical Analysis Results}
+Table \ref{tab:empirical_costs} shows governance costs for the three networks (mean ± 95\% confidence interval).
+\begin{table}[h]
+\centering
+\caption{Empirical Governance Transaction Costs from Production DAOs}
+\label{tab:empirical_costs}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Network} & \textbf{Mean (USD)} & \textbf{95\% CI} & \textbf{Median (USD)} & \textbf{N} \\
+\midrule
+Ethereum (L1) & \$0.4574 & ±\$0.1493 & \$0.2707 & 75 \\
+Arbitrum (L2) & \$0.0061 & ±\$0.0005 & \$0.0054 & 25 \\
+Polygon (L2) & \$0.0037 & ±\$0.0016 & \$0.0014 & 50 \\
+\midrule
+\textbf{Cost Reduction} & & & & \\
+Arbitrum vs Ethereum & -98.7\% & & & \\
+Polygon vs Ethereum & -99.2\% & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ethereum mainnet governance demonstrates high cost variability, ranging from \$0.025 to \$3.34 per vote, reflecting both gas price fluctuations and varying contract complexity across DAO implementations. MakerDAO exhibits the highest average cost at \$0.89 per vote, attributable to its complex vote delegation and weighted voting mechanisms. Compound and Uniswap show lower costs at \$0.33 and \$0.15, respectively, benefiting from simpler governor contract designs. Layer 2 solutions provide substantial cost reductions. Arbitrum DAO governance averages \$0.0061 per vote with tight clustering around the mean (standard deviation \$0.0012), demonstrating consistent low-cost operations. Polygon transactions average \$0.0037 with higher variance (\$0.0058 standard deviation) due to network congestion periods captured in the sample.
+
+Figure \ref{fig:cost_comparison} presents these results across linear and logarithmic scales. The dual-scale visualisation addresses the challenge of displaying costs spanning three orders of magnitude. Panel (a) shows absolute cost magnitudes on a linear scale, where Layer 2 costs appear minimal relative to Ethereum. Panel (b) uses logarithmic scaling to enable direct comparison of all three networks, clearly showing that both Layer 2 solutions reduce costs below \$0.01 per transaction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure1_cost_comparison.png}
+\caption{Governance cost comparison across blockchain networks. (a) Linear scale showing absolute cost magnitudes. (b) Logarithmic scale enabling direct comparison of all networks. Error bars represent 95\% confidence intervals. Sample sizes: Ethereum n=75, Arbitrum n=25, Polygon n=50. Data collected January-March 2024.}
+\label{fig:cost_comparison}
+\end{figure}
+
+Figure \ref{fig:transaction_scatter} displays the distribution of individual transactions, revealing cost patterns within each network. Ethereum transactions cluster in two regions: a primary group around \$0.15-\$0.30 representing standard votes, and an extended tail reaching \$3+ for complex governance operations during high gas price periods. Arbitrum transactions show minimal variance, clustering tightly between \$0.005-\$0.008. Polygon exhibits the broadest relative distribution on Layer 2, with most transactions under \$0.002 but occasional spikes to \$0.03 during network congestion.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure2_transaction_scatter.png}
+\caption{Distribution of individual governance transaction costs. Each dot represents a single transaction, with vertical position jittered for visibility. Diamond markers indicate network means. The logarithmic x-axis reveals cost distributions across three orders of magnitude.}
+\label{fig:transaction_scatter}
+\end{figure}
+Breaking down costs by individual DAO implementation (Figure \ref{fig:dao_breakdown}), we observe that governance architecture choices produce measurable cost differences even within the identical underlying blockchain. MakerDAO's weighted voting and delegation features result in 6x higher costs than Uniswap's more straightforward governor implementation, both operating on the Ethereum mainnet. This variation demonstrates that smart contract design impacts costs independent of base network fees.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure3_dao_breakdown.png}
+\caption{Average governance costs by DAO implementation. Colour coding indicates underlying network: dark grey (Ethereum L1), blue (Arbitrum L2), green (Polygon L2). Sample sizes shown in parentheses. Logarithmic scale accommodates the 240x range between the highest and lowest costs.}
+\label{fig:dao_breakdown}
+\end{figure}
+
+\subsection{Measured Cost of the PnR DAO on Base}
+We deployed the PnR DAO contracts on Base mainnet and executed every governance operation as a real transaction. Table \ref{tab:measured_gas} reports, for each operation, the gas read from the on-chain receipt and the fee in USD at the time of deployment. The twenty-two transaction hashes are in the repository and can be checked on BaseScan, and a short script regenerates the table directly from the receipts, so nothing is hand-entered.
+
+\begin{table}[h]
+\centering
+\caption{Measured on-chain cost of PnR DAO operations on Base mainnet (Solidity 0.8.19, optimizer runs=200, OpenZeppelin 4.9.6). Gas is the mean over the executed transactions; USD is the actual Base fee paid, with ETH\,$\approx$\,\$2{,}000. The Base gas price varied between about 0.01 and 0.035 gwei across the run, so the fee is not strictly ordered by gas.}
+\label{tab:measured_gas}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Operation} & \textbf{Gas} & \textbf{Cost (USD)} \\
+\midrule
+Verify an identity (DKYC) & 46{,}212 & 0.0019 \\
+Cast a vote & 74{,}862 & 0.0034 \\
+Batch punishment & 81{,}606 & 0.0035 \\
+Initiate a dispute & 113{,}436 & 0.0023 \\
+Complete a deal & 167{,}547 & 0.0034 \\
+Create a proposal & 182{,}009 & 0.0050 \\
+Create a private deal & 304{,}877 & 0.0089 \\
+Join the DAO (mint soulbound ERC-721) & 326{,}029 & 0.0088 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A vote uses about 74,900 gas, more than a plain ERC-20 vote because the contract checks soulbound membership and updates member state. Onboarding is the heaviest single operation at about 326,000 gas, since it mints the authentication token and records an identity commitment. On Base these cost a fraction of a cent, \$0.0034 and \$0.0088 respectively, so even the heaviest operation is cheaper than a single governance vote on the Ethereum mainnet, which averaged \$0.46 across the DAOs in our dataset (Table \ref{tab:empirical_costs}). The same operations run on L1 would cost several dollars at current gas prices, which confirms that the model's practicality rests on Layer 2 deployment.
+
+The contract also provides \texttt{batchPunishMembers}, which applies a penalty to several members in one call rather than a transaction each. We exercised it with one- and two-member batches; because the per-transaction overhead is paid once, batching is cheaper than the equivalent separate calls for moderation actions that touch many members at once. Ordinary operations such as votes and deals are single-member calls where batching gives nothing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure4_measured_gas.png}
+\caption{Measured on-chain cost of each PnR DAO operation on Base mainnet, read from the transaction receipts. Bars show the mean gas used; the annotation gives the fee in USD at deployment (ETH\,$\approx$\,\$2{,}000). Every value is reproducible from the transaction hashes in the repository.}
+\label{fig:measured_gas}
+\end{figure}
+
+\subsection{Architectural Performance}
+The hybrid ERC-721/ERC-1155 architecture addresses distinct requirements that single-token approaches cannot satisfy. ERC-721 provides the non-transferable properties necessary for persistent identity tracking in the punishment framework. Implementing soulbound characteristics with ERC-20 or ERC-1155 alone is awkward because preventing transfers while still allowing ownership queries does not fit those standards cleanly. The architecture therefore trades a little extra gas on each individual operation for cheaper bulk administration, which suits the service-provider setting the PnR model targets, where moderation actions are more frequent than in a pure token-voting DAO.
+
+\subsection{Discussion: Limitations and Future Directions}
+Our evaluation reveals several constraints we want to state plainly. Layer 2 deployment proves necessary for practical adoption, as mainnet costs make frequent governance operations prohibitively expensive for most organisations; the Base deployment confirms this. The main gap is behavioural. The deterrent effect of punishment is argued from the game-theoretic condition in the security analysis and is built into the parameters we actually deployed (the reputation thresholds, the graduated penalties, and the soulbound identity that stops a removed member returning cheaply), but we have not measured how real participants respond to it over time. Whether losing reputation prevents future violations, or whether excluded members come back under new identities, is a question for a multi-year field study with real communities. That is a social-science undertaking rather than something an architecture paper settles, so we provide and measure the mechanism and leave the behavioural validation as future work.
+
+Our measurements are of individual operations rather than the system under many simultaneous participants, and here it helps to be clear about what a public blockchain is for. It trades the raw speed of a centralised database for immutability, public verifiability, and censorship resistance, which are the very properties a governance and punishment record needs: the point of the design is that decisions and sanctions are permanent and auditable by anyone, not that they clear at database speed. Governance is also low-frequency and human-paced, since a member votes or opens a deal occasionally rather than thousands of times a second, and in our contract, these operations touch independent state, so the chain orders them rather than letting them contend for a shared lock. The practical ceiling is therefore the throughput of the underlying Layer 2, which on Base is well above what governance demands. A dedicated load study under adversarial conditions would still be informative, and the privacy mechanisms likewise need adversarial testing: the commitment hides the committed identity under its hiding assumption, but transaction timing and metadata linkage remain outside what our analysis rules out.
+Our cost figures come from a live but short-lived deployment: twenty-two transactions at a single point in time, so they capture real Base fees but not behaviour under sustained load or gas-price volatility, and Layer 2 fees in particular move with L1 data-availability costs. The empirical benchmarks from existing DAOs confirm these figures fall within a reasonable range; a longer production deployment would give tighter cost distributions.
+
+Future work needs production deployments with real communities across different organisational types, cultural backgrounds, and governance needs. Direct comparisons between punishment-based and reward-based systems would reveal which approach is more effective. Smart contract formal verification would catch security flaws that our testing missed. Integrating with decentralised identifiers and verifiable credentials could eliminate the need for trusted KYC providers while blocking Sybil attacks. Cross-chain governance coordination would enable the model to operate across multiple blockchains rather than a single network.
+
+\section{Conclusion}
+
+This paper presents a privacy-preserving DAO model that integrates NFT-based identity management with PnR blockchain architecture. The dual smart contract implementation separates authentication concerns through $NFT_{auth}$ tokens (ERC-721) from transaction privacy via $NFT_{priv}$ tokens (ERC-1155). Soulbound characteristics in authentication tokens prevent transfer attacks while maintaining persistent identity tracking necessary for punishment enforcement. Commitment schemes preserve participant anonymity during routine operations, with conditional identity disclosure activated when governance votes that misconduct occurred; zero-knowledge voting is specified as an extension of the deployed contract. Empirical analysis of 150 transactions from established DAOs during January-March 2024 establishes baseline costs: Ethereum mainnet averages \$0.46 per governance vote, while Layer 2 solutions cost 98.7\% (Arbitrum) and 99.2\% (Polygon) less. Deploying the contracts on Base mainnet, we measured the real cost of each operation: about \$0.0034 for a vote and \$0.0088 for onboarding, a fraction of a cent, against several dollars for the same operations on the Ethereum mainnet. The cost case for the model therefore rests on Layer 2 deployment rather than on the contracts being cheap in absolute terms.
+
+The architecture addresses three research questions. First, using NFTs for both authentication and privacy-preserving interaction separates identity verification from transaction confidentiality through distinct token standards. The ERC-721 authentication layer enforces one-token-per-verified-identity constraints, preventing Sybil attacks, while ERC-1155 interaction tokens enable batch processing of private deals across five transaction categories. Second, implementing PnR paradigms in blockchain DAOs creates sustainable governance when the loss of reputation $L_{rep}$ far exceeds the gains from manipulation $G_{cheat}$. The graduated punishment system restricts specific interaction categories rather than imposing complete exclusion, providing proportional consequences aligned with behavioural modification. Third, comparison with existing frameworks reveals advantages in governance efficiency, privacy preservation (cryptographic protocols versus transparent token-weighted voting), and incentive alignment (reputation stakes versus plutocratic token holdings).
+
+The limitations are set out in Section 6, and we summarise them here. The deterrent effect of punishment is argued rather than measured, and confirming it needs deployment with real communities over time. DKYC still depends on a trusted verifier, which decentralised identifiers and zero-knowledge verification would relax. The cost figures come from a short live deployment rather than sustained load, and the privacy guarantee covers the committed identity but not timing or metadata linkage. Future work is therefore production deployments across different communities, formal verification of the contracts, decentralised identity to remove the KYC trust assumption, and the zero-knowledge voting and cross-chain extensions sketched above.
+
+\section*{Data availability}
+The smart contracts, the 150-transaction governance dataset, the historical price data, and the Python analysis scripts are available at \url{https://github.com/tbayan/PnR_DAO}. The PnR DAO contracts are deployed and source-verified on Base mainnet (\texttt{PnRDAO} at \addr{0x7f09e59FEd0d80be8A093065C60A98B5C6BFd2dD}; verified source at \url{https://basescan.org/address/0x7f09e59FEd0d80be8A093065C60A98B5C6BFd2dD#code}); the twenty-two governance transactions behind Table \ref{tab:measured_gas} can be inspected on BaseScan, and a script in the repository regenerates the cost table directly from the on-chain receipts. The transaction hashes for the existing DAOs can be independently verified on Etherscan, Arbiscan, and Polygonscan.
+
+% Bibliography embedded inline (contents of the BibTeX-generated .bbl)
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{rikken2019governance}
+O.~Rikken, M.~Janssen, Z.~Kwee, Governance challenges of blockchain and
+  decentralized autonomous organizations, Information Polity 24~(4) (2019)
+  397--417.
+\newblock \href {https://doi.org/10.3233/IP-190154}
+  {\path{doi:10.3233/IP-190154}}.
+
+\bibitem{faqir2021scalable}
+Y.~Faqir-Rhazoui, J.~Arroyo, S.~Hassan, A comparative analysis of the platforms
+  for decentralized autonomous organizations in the {Ethereum} blockchain,
+  Journal of Internet Services and Applications 12~(1) (2021) 1--18.
+
+\bibitem{nakamoto2008bitcoin}
+S.~Nakamoto, Bitcoin: A peer-to-peer electronic cash system, Tech. rep.,
+  Bitcoin.org (2008).
+
+\bibitem{wang2019decentralized}
+S.~Wang, W.~Ding, J.~Li, Y.~Yuan, L.~Ouyang, F.~Y. Wang, Decentralized
+  autonomous organizations: Concept, model, and applications, IEEE Transactions
+  on Computational Social Systems 6~(5) (2019) 870--878.
+
+\bibitem{wang2021non}
+Q.~Wang, R.~Li, Q.~Wang, S.~Chen, Non-fungible token ({NFT}): Overview,
+  evaluation, opportunities and challenges, arXiv preprint arXiv:2105.07447
+  (2021).
+
+\bibitem{han2026dao}
+J.~Han, J.~Lee, T.~Li, Decentralized autonomous organization governance,
+  Management Science 72~(6) (2026).
+\newblock \href {https://doi.org/10.1287/mnsc.2024.07033}
+  {\path{doi:10.1287/mnsc.2024.07033}}.
+
+\bibitem{falk2024engagement}
+B.~Falk, T.~Pathan, A.~Rigas, G.~Tsoukalas, Blockchain governance: An empirical
+  analysis of user engagement on {DAOs}, arXiv preprint arXiv:2407.10945
+  (2024).
+
+\bibitem{sharma2024daos}
+T.~Sharma, Y.~Potter, K.~Pongmala, H.~Wang, A.~Miller, D.~Song, Y.~Wang, Future
+  of algorithmic organization: Large-scale analysis of decentralized autonomous
+  organizations ({DAOs}), arXiv preprint arXiv:2410.13095 (2024).
+
+\bibitem{barbereau2023dao}
+T.~Barbereau, R.~Smethurst, O.~Papageorgiou, J.~Sedlmeir, G.~Fridgen,
+  Decentralised finance's timocratic governance: The distribution and exercise
+  of tokenised voting rights, Technology in Society 73 (2023) 102251.
+\newblock \href {https://doi.org/10.1016/j.techsoc.2023.102251}
+  {\path{doi:10.1016/j.techsoc.2023.102251}}.
+
+\bibitem{douceur2002sybil}
+J.~R. Douceur, The {Sybil} attack, in: International Workshop on Peer-to-Peer
+  Systems, Springer, 2002, pp. 251--260.
+
+\bibitem{gao2015sybilframe}
+P.~Gao, N.~Z. Gong, S.~Kulkarni, K.~Thomas, P.~Mittal, {SybilFrame}: A
+  defense-in-depth framework for structure-based {Sybil} detection, arXiv
+  preprint arXiv:1503.02985 (2015).
+
+\bibitem{weyl2022desoc}
+E.~G. Weyl, P.~Ohlhaver, V.~Buterin, Decentralized society: Finding {Web3}'s
+  soul, SSRN Working Paper 4105763 (2022).
+
+\bibitem{kosba2016hawk}
+A.~Kosba, A.~Miller, E.~Shi, Z.~Wen, C.~Papamanthou, {Hawk}: The blockchain
+  model of cryptography and privacy-preserving smart contracts, in: Proceedings
+  of the 2016 IEEE Symposium on Security and Privacy, 2016, pp. 839--858.
+
+\bibitem{bernabe2019privacy}
+J.~B. Bernabe, J.~L. Canovas, J.~L. Hernandez-Ramos, R.~T. Moreno, A.~Skarmeta,
+  Privacy-preserving solutions for blockchain: Review and challenges, IEEE
+  Access 7 (2019) 164908--164940.
+
+\bibitem{bayan2023exploring}
+T.~Bayan, R.~Banach, Exploring the privacy concerns in permissionless
+  blockchain networks and potential solutions, in: 2023 IEEE International
+  Conference on Smart Information Systems and Technologies (SIST), IEEE, 2023.
+\newblock \href {https://doi.org/10.1109/SIST58284.2023.10223536}
+  {\path{doi:10.1109/SIST58284.2023.10223536}}.
+
+\bibitem{bayan2025permissionless}
+T.~Bayan, A.~Yazici, R.~Banach, Permissionless blockchain: Recent trends,
+  privacy concerns, potential solutions and secure development lifecycle,
+  Future Internet 17~(12) (2025).
+
+\bibitem{nowak2005reciprocity}
+M.~A. Nowak, K.~Sigmund, Evolution of indirect reciprocity, Nature 437~(7063)
+  (2005) 1291--1298.
+
+\bibitem{banach2021blockchain}
+R.~Banach, Blockchain applications beyond the cryptocurrency casino: The
+  punishment not reward blockchain architecture, Concurrency and Computation:
+  Practice and Experience 33~(17) (2021) e5749.
+
+\bibitem{khan2020governance}
+N.~Khan, T.~Ahmad, A.~Patel, R.~State, Blockchain governance: An overview and
+  prediction of optimal strategies using {Nash} equilibrium, arXiv preprint
+  arXiv:2003.09241 (2020).
+
+\bibitem{zhou2021layer2}
+Q.~Zhou, H.~Huang, Z.~Zheng, J.~Bian, Solutions to scalability of blockchain: A
+  survey, IEEE Access 8 (2020) 16440--16455.
+\newblock \href {https://doi.org/10.1109/ACCESS.2020.2967218}
+  {\path{doi:10.1109/ACCESS.2020.2967218}}.
+
+\bibitem{liu2021game}
+Z.~Liu, N.~C. Luong, W.~Wang, D.~Niyato, P.~Wang, Y.~C. Liang, D.~I. Kim, A
+  survey on blockchain: A game theoretical perspective, IEEE Access 7 (2019)
+  47615--47643.
+
+\bibitem{el2021sogno}
+S.~M.~H. Bamakan, A.~Motavali, A.~B. Bondarti, A survey of blockchain consensus
+  algorithms performance evaluation criteria, Expert Systems with Applications
+  154 (2020) 113385.
+
+\bibitem{bayan2025privacy}
+T.~Bayan, Privacy in blockchain: Addressing security challenges, trends, smart
+  contract innovations, and a prototype on pnr architecture, Ph.D. thesis, The
+  University of Manchester (2025).
+
+\bibitem{kosba2018xjsnark}
+A.~Kosba, C.~Papamanthou, E.~Shi, {xJsnark}: A framework for efficient
+  verifiable computation, in: Proceedings of the 2018 IEEE Symposium on
+  Security and Privacy, 2018, pp. 944--961.
+
+\bibitem{goldwasser1989knowledge}
+S.~Goldwasser, S.~Micali, C.~Rackoff, The knowledge complexity of interactive
+  proof systems, SIAM Journal on Computing 18~(1) (1989) 186--208.
+
+\bibitem{gentry2009fully}
+C.~Gentry, Fully homomorphic encryption using ideal lattices, in: Proceedings
+  of the 41st Annual ACM Symposium on Theory of Computing, 2009, pp. 169--178.
+
+\bibitem{pedersen1991commitment}
+T.~P. Pedersen, Non-interactive and information-theoretic secure verifiable
+  secret sharing, in: Annual International Cryptology Conference (CRYPTO),
+  Springer, 1991, pp. 129--140.
+
+\bibitem{buterin2013ethereum}
+V.~Buterin, A next-generation smart contract and decentralized application
+  platform, Ethereum White Paper (2014).
+
+\end{thebibliography}
+
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.
