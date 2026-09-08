@@ -15,3 +15,9 @@ cover_letter.docx
 cover_letter.md
 my_papers.md
 paper_bcra_old_backup_30.08.2026/
+minor_revision_comments_from_27.08.2026.md
+# Foundry scaling harness build output
+scalability/forge-out/
+scalability/out/*.csv
+scalability/cache/
+scalability/node_modules/
